@@ -355,7 +355,9 @@
                     { x: TILE * 14, y: TILE * 2 },
                     { x: TILE * 27, y: TILE * 2 }
                 ];
-                while (this.enemies.length < this.maxEnemies && this.totalEnemies < this.enemiesPerLevel) {
+                let attempts = 0;
+                while (this.enemies.length < this.maxEnemies && this.totalEnemies < this.enemiesPerLevel && attempts < 50) {
+                    attempts++;
                     const spawn = spawnPoints[Math.floor(Math.random() * spawnPoints.length)];
                     const enemy = new EnemyTank(spawn.x, spawn.y);
                     let overlap = false;
